@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The field size and sum-freedom order are fixed at $q=3$ and $s=1$. The only dimension restriction is $n\\ge 2$. All $3^n$ points, including zero, index code coordinates. Every map satisfying the stated line-sum condition is allowed. The minimum weight is valued in the extended natural numbers.",
+      "id": "parameters-and-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → ∀ (d : ℕ∞),\n    (∃ f : HouZhaoFirstOrderDistanceRange.V (ZMod 3) n →\n        HouZhaoFirstOrderDistanceRange.V (ZMod 3) n,\n      HouZhaoFirstOrderDistanceRange.SumFree (ZMod 3) 1 f ∧\n        HouZhaoFirstOrderDistanceRange.minimumWeight (ZMod 3) n 1 f = d) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 2$, put $V=\\mathbb F_3^n$. A map $f\\colon V\\to V$ is first-order sum-free, denoted by $\\operatorname{SumFree}_1(f)$, if\n$$\n\\sum_{t\\in\\mathbb F_3}f(a+tu)\\ne 0\n$$\nfor every $a\\in V$ and $u\\in V\\setminus\\{0\\}$.",
+      "id": "affine-line-sum",
+      "lean_fragment": "def HouZhaoFirstOrderDistanceRange.SumFree (K : Type) [Field K] [Fintype K] {n : ℕ}\n    (s : ℕ) (f : HouZhaoFirstOrderDistanceRange.V K n → HouZhaoFirstOrderDistanceRange.V K n) : Prop :=\n  ∀ (a : HouZhaoFirstOrderDistanceRange.V K n) (u : Fin s → HouZhaoFirstOrderDistanceRange.V K n), LinearIndependent K u →\n    (∑ c : Fin s → K, f (a + ∑ i, c i • u i)) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $f=(f_1,\\ldots,f_n)$. Let $C_1(f)$ be the kernel over $\\mathbb F_3$ of the parity-check matrix from Equation Four dot Seven of the paper, with columns indexed by every $x\\in V$ and rows given by the evaluations of $1,x_1,\\ldots,x_n,f_1,\\ldots,f_n$. Thus",
+      "id": "parity-check-rows",
+      "lean_fragment": "abbrev HouZhaoFirstOrderDistanceRange.Monomials (K : Type) [Fintype K] (n s : ℕ) :=\n  {e : Fin n → Fin (Fintype.card K) //\n    ∑ i, (e i).val ≤ s * (Fintype.card K - 1) - 1}\n\n/-- The original monomial rows together with all function-coordinate rows. -/\ndef HouZhaoFirstOrderDistanceRange.parityMatrix (K : Type) [Field K] [Fintype K] (n s : ℕ)\n    (f : HouZhaoFirstOrderDistanceRange.V K n → HouZhaoFirstOrderDistanceRange.V K n) : Matrix (HouZhaoFirstOrderDistanceRange.Monomials K n s ⊕ Fin n) (HouZhaoFirstOrderDistanceRange.V K n) K :=\n  fun r x => match r with\n  | .inl e => ∏ i, x i ^ (e.val i).val\n  | .inr i => f x i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC_1(f)=\\left\\{w\\colon V\\to\\mathbb F_3\\ \\middle|\\ \\sum_{x\\in V}w(x)=0,\\quad\\sum_{x\\in V}w(x)x=0,\\quad\\sum_{x\\in V}w(x)f(x)=0\\right\\}.\n$$",
+      "id": "code-kernel",
+      "lean_fragment": "def HouZhaoFirstOrderDistanceRange.parityMatrix (K : Type) [Field K] [Fintype K] (n s : ℕ)\n    (f : HouZhaoFirstOrderDistanceRange.V K n → HouZhaoFirstOrderDistanceRange.V K n) : Matrix (HouZhaoFirstOrderDistanceRange.Monomials K n s ⊕ Fin n) (HouZhaoFirstOrderDistanceRange.V K n) K :=\n  fun r x => match r with\n  | .inl e => ∏ i, x i ^ (e.val i).val\n  | .inr i => f x i\n\n/-- The original code C_s(f) is the kernel of this linear map. -/\ndef HouZhaoFirstOrderDistanceRange.parityCheck (K : Type) [Field K] [Fintype K] (n s : ℕ)\n    (f : HouZhaoFirstOrderDistanceRange.V K n → HouZhaoFirstOrderDistanceRange.V K n) :\n    (HouZhaoFirstOrderDistanceRange.V K n → K) →ₗ[K] ((HouZhaoFirstOrderDistanceRange.Monomials K n s ⊕ Fin n) → K) :=\n  (HouZhaoFirstOrderDistanceRange.parityMatrix K n s f).mulVecLin",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a word $w$, let $\\operatorname{wt}(w)=\\lvert\\{x\\in V:w(x)\\ne 0\\}\\rvert$. Define\n$$\nd(f)=\\inf_{0\\ne w\\in C_1(f)}\\operatorname{wt}(w)\\in\\mathbb N\\cup\\{\\infty\\},\n$$\nwith the empty infimum equal to $\\infty$.",
+      "id": "nonzero-weights",
+      "lean_fragment": "/-- The least nonzero Hamming weight; the zero code has value infinity. -/\nnoncomputable def HouZhaoFirstOrderDistanceRange.minimumWeight (K : Type) [Field K] [Fintype K] [DecidableEq K]\n    (n s : ℕ) (f : HouZhaoFirstOrderDistanceRange.V K n → HouZhaoFirstOrderDistanceRange.V K n) : ℕ∞ :=\n  sInf {d | ∃ w : HouZhaoFirstOrderDistanceRange.V K n → K,\n    w ≠ 0 ∧ HouZhaoFirstOrderDistanceRange.parityCheck K n s f w = 0 ∧ (hammingNorm w : ℕ∞) = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the complete range of minimum weights in each admissible input dimension. Prove that for every integer $n\\ge 2$ and every $d\\in\\mathbb N\\cup\\{\\infty\\}$,\n$$\n\\bigl(\\exists f\\colon\\mathbb F_3^n\\to\\mathbb F_3^n,\\ \\operatorname{SumFree}_1(f)\\land d(f)=d\\bigr)\n\\quad\\Longleftrightarrow\\quad d=4\\ \\lor\\ d=5.\n$$",
+      "id": "complete-distance-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → ∀ (d : ℕ∞),\n    (∃ f : HouZhaoFirstOrderDistanceRange.V (ZMod 3) n →\n        HouZhaoFirstOrderDistanceRange.V (ZMod 3) n,\n      HouZhaoFirstOrderDistanceRange.SumFree (ZMod 3) 1 f ∧\n        HouZhaoFirstOrderDistanceRange.minimumWeight (ZMod 3) n 1 f = d) ↔\n      d = 4 ∨ d = 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3429cc6254761ebe0d16c0721f7f44a7920fa7ae",
+  "reading": {
+    "en": {
+      "contribution": "Determine the exact set of minimum weights of the original code in each admissible input dimension. The classification asks both that every first-order sum-free map yields minimum weight four or five and that some such map attains each value in every dimension.",
+      "credit": "Xiang-Dong Hou and Shujun Zhao posed the original range question in version one and established the lower bounds in the preceding theorem. Trureturing contributors proved the complete ternary first-order minimum-weight classification recorded in the saved prior-solution reference. The fixed dossier cites Claude Carlet, Cunsheng Ding and Jin Yuan for the classical counterpart of the weight-five construction.",
+      "motivation": "Hou and Zhao give a lower bound on the minimum weight of their parity-check code and ask which parameter values can occur as the sum-free map varies. This case fixes the field to three elements and the sum-freedom order to one while allowing every input dimension of at least two.",
+      "statement": "For each integer $n\\ge 2$, put $V=\\mathbb F_3^n$. A map $f\\colon V\\to V$ is first-order sum-free, denoted by $\\operatorname{SumFree}_1(f)$, if\n$$\n\\sum_{t\\in\\mathbb F_3}f(a+tu)\\ne 0\n$$\nfor every $a\\in V$ and $u\\in V\\setminus\\{0\\}$.\n\nWrite $f=(f_1,\\ldots,f_n)$. Let $C_1(f)$ be the kernel over $\\mathbb F_3$ of the parity-check matrix from Equation Four dot Seven of the paper, with columns indexed by every $x\\in V$ and rows given by the evaluations of $1,x_1,\\ldots,x_n,f_1,\\ldots,f_n$. Thus\n$$\nC_1(f)=\\left\\{w\\colon V\\to\\mathbb F_3\\ \\middle|\\ \\sum_{x\\in V}w(x)=0,\\quad\\sum_{x\\in V}w(x)x=0,\\quad\\sum_{x\\in V}w(x)f(x)=0\\right\\}.\n$$\nFor a word $w$, let $\\operatorname{wt}(w)=\\lvert\\{x\\in V:w(x)\\ne 0\\}\\rvert$. Define\n$$\nd(f)=\\inf_{0\\ne w\\in C_1(f)}\\operatorname{wt}(w)\\in\\mathbb N\\cup\\{\\infty\\},\n$$\nwith the empty infimum equal to $\\infty$.\n\nDetermine the complete range of minimum weights in each admissible input dimension. Prove that for every integer $n\\ge 2$ and every $d\\in\\mathbb N\\cup\\{\\infty\\}$,\n$$\n\\bigl(\\exists f\\colon\\mathbb F_3^n\\to\\mathbb F_3^n,\\ \\operatorname{SumFree}_1(f)\\land d(f)=d\\bigr)\n\\quad\\Longleftrightarrow\\quad d=4\\ \\lor\\ d=5.\n$$",
+      "title": "Complete minimum-weight range of ternary first-order sum-free codes"
+    },
+    "zh": {
+      "contribution": "确定原校验码的最小重量在每个允许输入维数下的完整取值范围。既要证明每个一阶和自由映射产生的码最小重量只能为四或五，也要在每个这样的维数中分别实现这两个取值。",
+      "credit": "原作者 Xiang-Dong Hou 和 Shujun Zhao 在第一版提出取值范围问题，并在前一定理给出下界。Trureturing 贡献者证明了三元一阶最小重量的完整取值范围，来源引文已以既有解答登记。固定档案还引用 Claude Carlet、Cunsheng Ding 和 Jin Yuan，说明最小重量为五的构造有经典对应。",
+      "motivation": "Xiang-Dong Hou 和 Shujun Zhao 给出了原校验码最小重量的下界，并询问和自由映射变化时码参数有哪些可能取值。本题固定三元域和一阶和自由条件，允许每个至少为二的输入维数。",
+      "statement": "对每个整数 $n\\ge 2$，记 $V=\\mathbb F_3^n$。若映射 $f\\colon V\\to V$ 对任意 $a\\in V$ 及 $u\\in V\\setminus\\{0\\}$ 均满足\n$$\n\\sum_{t\\in\\mathbb F_3}f(a+tu)\\ne 0,\n$$\n则称 $f$ 是一阶和自由映射，记作 $\\operatorname{SumFree}_1(f)$。\n\n写作 $f=(f_1,\\ldots,f_n)$。令 $C_1(f)$ 为原论文式四点七的校验矩阵在 $\\mathbb F_3$ 上的核。矩阵的列由 $V$ 中全部点 $x$ 编号，行由 $1,x_1,\\ldots,x_n,f_1,\\ldots,f_n$ 的求值向量组成。因此\n$$\nC_1(f)=\\left\\{w\\colon V\\to\\mathbb F_3\\ \\middle|\\ \\sum_{x\\in V}w(x)=0,\\quad\\sum_{x\\in V}w(x)x=0,\\quad\\sum_{x\\in V}w(x)f(x)=0\\right\\}.\n$$\n码字 $w$ 的汉明重量为 $\\operatorname{wt}(w)=\\lvert\\{x\\in V:w(x)\\ne 0\\}\\rvert$。定义\n$$\nd(f)=\\inf_{0\\ne w\\in C_1(f)}\\operatorname{wt}(w)\\in\\mathbb N\\cup\\{\\infty\\},\n$$\n空集的下确界取 $\\infty$。\n\n确定每个允许的输入维数下最小重量的完整取值范围。证明对任意整数 $n\\ge 2$ 及任意 $d\\in\\mathbb N\\cup\\{\\infty\\}$，均有\n$$\n\\bigl(\\exists f\\colon\\mathbb F_3^n\\to\\mathbb F_3^n,\\ \\operatorname{SumFree}_1(f)\\land d(f)=d\\bigr)\n\\quad\\Longleftrightarrow\\quad d=4\\ \\lor\\ d=5.\n$$",
+      "title": "三元一阶和自由码的最小重量完整取值范围"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-153644-2959-HouZhaoFirstOrderDistanceRange",
+  "review_scope": {
+    "boundary_cases": "The ternary plane is included. The zero point indexes a code coordinate and may be a line base point. The zero word is excluded from the infimum and the zero code receives infinite minimum weight.",
+    "correspondence": {
+      "conclusion": "In each admissible dimension the two possible minimum weights are four and five, and both are attained. This includes the exclusion of infinite minimum weight.",
+      "correspondence": "A nonzero line direction is an independent single-vector family. The two code descriptions impose the same row checks, and the Lean infimum ranges over precisely the nonzero kernel words.",
+      "definitions": "The source line-sum condition specializes its first equation. The Reed–Muller rows are the affine-linear evaluation rows in Equation Four dot Seven. The Hamming weight counts nonzero coordinates.",
+      "hypotheses": "The field has three elements, the order is one, and every dimension allowed by the stated order bound is covered. A witness can be any map satisfying the affine-line condition.",
+      "reviewer": "site-review-DmKEo0ZX7GII37gkbaprFAdbSH7ZCMqnXMvdiMEdXNs",
+      "scope": "The target isolates the minimum-weight part for the ternary field and order one with no upper bound on the dimension. The first unnumbered question concerns independence, and the dimension classification belongs to the wider range question.",
+      "source_statement": "Version one, page fourteen, immediately after Theorem Four dot Six, asks for the ranges of the dimension and the minimum weight. The frozen manuscript states the exact minimum-weight answer for the ternary first-order part."
+    },
+    "dependencies": "The frozen target uses Mathlib definitions for a finite field, linear independence, matrix-vector multiplication, Hamming weight and extended naturals. The separately pinned Trureturing declaration supplies the proof.",
+    "domains": "The input dimension is a natural number at least two. The alphabet is the field of three elements, the maps go from the finite coordinate space to itself, and the proposed weight is an extended natural.",
+    "nonvacuity": "The reverse implication requires a witness for each weight in each admissible dimension. The pinned result supplies witnesses in that full range.",
+    "preparer": "site-publication-3429cc6254761ebe0d16c0721f7f44a7920fa7ae",
+    "reviewer": "site-review-DmKEo0ZX7GII37gkbaprFAdbSH7ZCMqnXMvdiMEdXNs",
+    "source_sha256": "1d2a77e0d4f313260de8cea2e4da2307bc2f2ada037ee071ff83b632dcda80dc",
+    "target_digest": "4a3ba1be2f3f52572a9baccc6cc8279122239b4d1f6ef01b52109e7be0f2f252"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiang-Dong Hou",
+      "Shujun Zhao"
+    ],
+    "locator": "Section Four, subsection Two, printed and PDF page fourteen, the second unnumbered question immediately after Theorem Four dot Six. The code is defined in Equation Four dot Seven on printed and PDF page thirteen. This dossier fixes the complete first-order ternary minimum-weight range in every admissible input dimension.",
+    "path": "README.md",
+    "prior_credit": "Hou and Zhao posed the general parameter-range question and established the lower bounds in the preceding theorem. Trureturing contributors proved the exact first-order ternary minimum-weight range and the companion dimension result. The fixed dossier cites Carlet, Ding and Yuan for the classical counterpart of the distance-five construction.",
+    "revision": "3429cc6254761ebe0d16c0721f7f44a7920fa7ae",
+    "sha256": "1d2a77e0d4f313260de8cea2e4da2307bc2f2ada037ee071ff83b632dcda80dc"
+  },
+  "source_digest": "1d2a77e0d4f313260de8cea2e4da2307bc2f2ada037ee071ff83b632dcda80dc",
+  "sources": {
+    "README.md": {
+      "sha256": "1d2a77e0d4f313260de8cea2e4da2307bc2f2ada037ee071ff83b632dcda80dc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate instance houZhaoFirstOrderDistancePrime : Fact (Nat.Prime 3) := ⟨by decide⟩\n\n/-- The coordinate space over an arbitrary finite field. -/\nabbrev HouZhaoFirstOrderDistanceRange.V (K : Type) (n : ℕ) := Fin n → K\n\n/-- Independent directions parametrize every affine s-plane without repetitions. -/\ndef HouZhaoFirstOrderDistanceRange.SumFree (K : Type) [Field K] [Fintype K] {n : ℕ}\n    (s : ℕ) (f : HouZhaoFirstOrderDistanceRange.V K n → HouZhaoFirstOrderDistanceRange.V K n) : Prop :=\n  ∀ (a : HouZhaoFirstOrderDistanceRange.V K n) (u : Fin s → HouZhaoFirstOrderDistanceRange.V K n), LinearIndependent K u →\n    (∑ c : Fin s → K, f (a + ∑ i, c i • u i)) ≠ 0\n\n/-- All reduced monomials in the source Reed–Muller degree range. -/\nabbrev HouZhaoFirstOrderDistanceRange.Monomials (K : Type) [Fintype K] (n s : ℕ) :=\n  {e : Fin n → Fin (Fintype.card K) //\n    ∑ i, (e i).val ≤ s * (Fintype.card K - 1) - 1}\n\n/-- The original monomial rows together with all function-coordinate rows. -/\ndef HouZhaoFirstOrderDistanceRange.parityMatrix (K : Type) [Field K] [Fintype K] (n s : ℕ)\n    (f : HouZhaoFirstOrderDistanceRange.V K n → HouZhaoFirstOrderDistanceRange.V K n) : Matrix (HouZhaoFirstOrderDistanceRange.Monomials K n s ⊕ Fin n) (HouZhaoFirstOrderDistanceRange.V K n) K :=\n  fun r x => match r with\n  | .inl e => ∏ i, x i ^ (e.val i).val\n  | .inr i => f x i\n\n/-- The original code C_s(f) is the kernel of this linear map. -/\ndef HouZhaoFirstOrderDistanceRange.parityCheck (K : Type) [Field K] [Fintype K] (n s : ℕ)\n    (f : HouZhaoFirstOrderDistanceRange.V K n → HouZhaoFirstOrderDistanceRange.V K n) :\n    (HouZhaoFirstOrderDistanceRange.V K n → K) →ₗ[K] ((HouZhaoFirstOrderDistanceRange.Monomials K n s ⊕ Fin n) → K) :=\n  (HouZhaoFirstOrderDistanceRange.parityMatrix K n s f).mulVecLin\n\n/-- The least nonzero Hamming weight; the zero code has value infinity. -/\nnoncomputable def HouZhaoFirstOrderDistanceRange.minimumWeight (K : Type) [Field K] [Fintype K] [DecidableEq K]\n    (n s : ℕ) (f : HouZhaoFirstOrderDistanceRange.V K n → HouZhaoFirstOrderDistanceRange.V K n) : ℕ∞ :=\n  sInf {d | ∃ w : HouZhaoFirstOrderDistanceRange.V K n → K,\n    w ≠ 0 ∧ HouZhaoFirstOrderDistanceRange.parityCheck K n s f w = 0 ∧ (hammingNorm w : ℕ∞) = d}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → ∀ (d : ℕ∞),\n    (∃ f : HouZhaoFirstOrderDistanceRange.V (ZMod 3) n →\n        HouZhaoFirstOrderDistanceRange.V (ZMod 3) n,\n      HouZhaoFirstOrderDistanceRange.SumFree (ZMod 3) 1 f ∧\n        HouZhaoFirstOrderDistanceRange.minimumWeight (ZMod 3) n 1 f = d) ↔\n      d = 4 ∨ d = 5\n",
+    "state": "preparing",
+    "target_digest": "4a3ba1be2f3f52572a9baccc6cc8279122239b4d1f6ef01b52109e7be0f2f252"
+  },
+  "target_id": "proposition"
+}
