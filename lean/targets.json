@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-153644-2959-HouZhaoFirstOrderDistanceRange",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, put $V=\\mathbb F_3^n$. A map $f\\colon V\\to V$ is first-order sum-free, denoted by $\\operatorname{SumFree}_1(f)$, if\n$$\n\\sum_{t\\in\\mathbb F_3}f(a+tu)\\ne 0\n$$\nfor every $a\\in V$ and $u\\in V\\setminus\\{0\\}$.\n\nWrite $f=(f_1,\\ldots,f_n)$. Let $C_1(f)$ be the kernel over $\\mathbb F_3$ of the parity-check matrix from Equation Four dot Seven of the paper, with columns indexed by every $x\\in V$ and rows given by the evaluations of $1,x_1,\\ldots,x_n,f_1,\\ldots,f_n$. Thus\n$$\nC_1(f)=\\left\\{w\\colon V\\to\\mathbb F_3\\ \\middle|\\ \\sum_{x\\in V}w(x)=0,\\quad\\sum_{x\\in V}w(x)x=0,\\quad\\sum_{x\\in V}w(x)f(x)=0\\right\\}.\n$$\nFor a word $w$, let $\\operatorname{wt}(w)=\\lvert\\{x\\in V:w(x)\\ne 0\\}\\rvert$. Define\n$$\nd(f)=\\inf_{0\\ne w\\in C_1(f)}\\operatorname{wt}(w)\\in\\mathbb N\\cup\\{\\infty\\},\n$$\nwith the empty infimum equal to $\\infty$.\n\nDetermine the complete range of minimum weights in each admissible input dimension. Prove that for every integer $n\\ge 2$ and every $d\\in\\mathbb N\\cup\\{\\infty\\}$,\n$$\n\\bigl(\\exists f\\colon\\mathbb F_3^n\\to\\mathbb F_3^n,\\ \\operatorname{SumFree}_1(f)\\land d(f)=d\\bigr)\n\\quad\\Longleftrightarrow\\quad d=4\\ \\lor\\ d=5.\n$$",
+          "title": "Complete minimum-weight range of ternary first-order sum-free codes",
+          "value": "The result determines all possible minimum weights of the original parity-check code in every admissible ternary first-order dimension and establishes attainment of both values."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，记 $V=\\mathbb F_3^n$。若映射 $f\\colon V\\to V$ 对任意 $a\\in V$ 及 $u\\in V\\setminus\\{0\\}$ 均满足\n$$\n\\sum_{t\\in\\mathbb F_3}f(a+tu)\\ne 0,\n$$\n则称 $f$ 是一阶和自由映射，记作 $\\operatorname{SumFree}_1(f)$。\n\n写作 $f=(f_1,\\ldots,f_n)$。令 $C_1(f)$ 为原论文式四点七的校验矩阵在 $\\mathbb F_3$ 上的核。矩阵的列由 $V$ 中全部点 $x$ 编号，行由 $1,x_1,\\ldots,x_n,f_1,\\ldots,f_n$ 的求值向量组成。因此\n$$\nC_1(f)=\\left\\{w\\colon V\\to\\mathbb F_3\\ \\middle|\\ \\sum_{x\\in V}w(x)=0,\\quad\\sum_{x\\in V}w(x)x=0,\\quad\\sum_{x\\in V}w(x)f(x)=0\\right\\}.\n$$\n码字 $w$ 的汉明重量为 $\\operatorname{wt}(w)=\\lvert\\{x\\in V:w(x)\\ne 0\\}\\rvert$。定义\n$$\nd(f)=\\inf_{0\\ne w\\in C_1(f)}\\operatorname{wt}(w)\\in\\mathbb N\\cup\\{\\infty\\},\n$$\n空集的下确界取 $\\infty$。\n\n确定每个允许的输入维数下最小重量的完整取值范围。证明对任意整数 $n\\ge 2$ 及任意 $d\\in\\mathbb N\\cup\\{\\infty\\}$，均有\n$$\n\\bigl(\\exists f\\colon\\mathbb F_3^n\\to\\mathbb F_3^n,\\ \\operatorname{SumFree}_1(f)\\land d(f)=d\\bigr)\n\\quad\\Longleftrightarrow\\quad d=4\\ \\lor\\ d=5.\n$$",
+          "title": "三元一阶和自由码的最小重量完整取值范围",
+          "value": "该结果确定了每个允许的三元一阶输入维数下原始校验码最小重量的全部可能取值，并证明两个取值均可达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xiang-Dong Hou",
+          "Shujun Zhao"
+        ],
+        "locator": "Section Four, subsection Two, printed and PDF page fourteen, the second unnumbered question immediately after Theorem Four dot Six. The code is defined in Equation Four dot Seven on printed and PDF page thirteen. This dossier fixes the complete first-order ternary minimum-weight range in every admissible input dimension.",
+        "path": "README.md",
+        "prior_credit": "Hou and Zhao posed the general parameter-range question and established the lower bounds in the preceding theorem. Trureturing contributors proved the exact first-order ternary minimum-weight range and the companion dimension result. The fixed dossier cites Carlet, Ding and Yuan for the classical counterpart of the distance-five construction.",
+        "revision": "3429cc6254761ebe0d16c0721f7f44a7920fa7ae",
+        "sha256": "1d2a77e0d4f313260de8cea2e4da2307bc2f2ada037ee071ff83b632dcda80dc"
+      },
+      "state": "preparing",
+      "target_digest": "4a3ba1be2f3f52572a9baccc6cc8279122239b4d1f6ef01b52109e7be0f2f252"
+    }
+  }
 }
