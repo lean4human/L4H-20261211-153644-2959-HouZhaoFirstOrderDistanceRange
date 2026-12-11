@@ -24,6 +24,30 @@
           "value": "该结果确定了每个允许的三元一阶输入维数下原始校验码最小重量的全部可能取值，并证明两个取值均可达到。"
         }
       },
+      "review": {
+        "boundary_cases": "The ternary plane is included. The zero point indexes a code coordinate and may be a line base point. The zero word is excluded from the infimum and the zero code receives infinite minimum weight.",
+        "correspondence": {
+          "conclusion": "In each admissible dimension the two possible minimum weights are four and five, and both are attained. This includes the exclusion of infinite minimum weight.",
+          "correspondence": "A nonzero line direction is an independent single-vector family. The two code descriptions impose the same row checks, and the Lean infimum ranges over precisely the nonzero kernel words.",
+          "definitions": "The source line-sum condition specializes its first equation. The Reed–Muller rows are the affine-linear evaluation rows in Equation Four dot Seven. The Hamming weight counts nonzero coordinates.",
+          "hypotheses": "The field has three elements, the order is one, and every dimension allowed by the stated order bound is covered. A witness can be any map satisfying the affine-line condition.",
+          "reviewer": "site-review-DmKEo0ZX7GII37gkbaprFAdbSH7ZCMqnXMvdiMEdXNs",
+          "scope": "The target isolates the minimum-weight part for the ternary field and order one with no upper bound on the dimension. The first unnumbered question concerns independence, and the dimension classification belongs to the wider range question.",
+          "source_statement": "Version one, page fourteen, immediately after Theorem Four dot Six, asks for the ranges of the dimension and the minimum weight. The frozen manuscript states the exact minimum-weight answer for the ternary first-order part."
+        },
+        "dependencies": "The frozen target uses Mathlib definitions for a finite field, linear independence, matrix-vector multiplication, Hamming weight and extended naturals. The separately pinned Trureturing declaration supplies the proof.",
+        "domains": "The input dimension is a natural number at least two. The alphabet is the field of three elements, the maps go from the finite coordinate space to itself, and the proposed weight is an extended natural.",
+        "evidence": {
+          "audit_sha256": "eebd5ba5189e84557ba82bad5a265a29cc701638c1338369154efb55d3f24f54",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6bf936404dc272371ef4d03323541908b2c92523317b7a6f3a4641a56d7f5d73"
+        },
+        "nonvacuity": "The reverse implication requires a witness for each weight in each admissible dimension. The pinned result supplies witnesses in that full range.",
+        "preparer": "site-publication-3429cc6254761ebe0d16c0721f7f44a7920fa7ae",
+        "reviewer": "site-review-DmKEo0ZX7GII37gkbaprFAdbSH7ZCMqnXMvdiMEdXNs",
+        "source_sha256": "1d2a77e0d4f313260de8cea2e4da2307bc2f2ada037ee071ff83b632dcda80dc",
+        "target_digest": "4a3ba1be2f3f52572a9baccc6cc8279122239b4d1f6ef01b52109e7be0f2f252"
+      },
       "source": {
         "authors": [
           "Xiang-Dong Hou",
@@ -35,7 +59,7 @@
         "revision": "3429cc6254761ebe0d16c0721f7f44a7920fa7ae",
         "sha256": "1d2a77e0d4f313260de8cea2e4da2307bc2f2ada037ee071ff83b632dcda80dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4a3ba1be2f3f52572a9baccc6cc8279122239b4d1f6ef01b52109e7be0f2f252"
     }
   }
