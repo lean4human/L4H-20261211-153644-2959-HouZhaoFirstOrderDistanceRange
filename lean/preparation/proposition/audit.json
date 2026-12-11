@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The ternary plane is included at dimension two. Dimensions zero and one lie outside the admissible range of the paper for order one.",
+      "clause": "parameters-and-domain",
+      "conclusion": "The parameter restriction precedes the universal minimum-weight parameter and both directions of the equivalence.",
+      "definitions": "The vector space is represented by functions on the finite index set of coordinates with values in the field of three elements. The theorem arguments specialize the generic definitions to order one.",
+      "dependencies": "The finite field is represented by ZMod at the prime three. Every vector, including zero, is present in the finite coordinate space.",
+      "hypotheses": "The field size and order are fixed, and the dimension lower bound is exactly the condition for order one to lie between one and the dimension minus one.",
+      "nonvacuity": "The restriction admits the ternary plane and all higher dimensions. The classification includes attainment in every one of those dimensions.",
+      "quantifiers": "The input dimension is universally quantified and restricted to at least two. Each existential map has the same ternary coordinate space as domain and codomain.",
+      "scope_and_credit": "This is the ternary first-order minimum-weight part of the second question on page fourteen of Hou and Zhao version one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base point may be zero. Excluding the zero direction gives three distinct points for each parametrized affine line.",
+      "clause": "affine-line-sum",
+      "conclusion": "Summing the image vectors along each affine line gives a nonzero vector, as in the first equation of the paper.",
+      "definitions": "For order one a linearly independent direction family is precisely a single nonzero vector. Its coefficient functions correspond to individual scalars.",
+      "dependencies": "The sum uses the full three-element scalar field and vector addition in the same coordinate space as the map values.",
+      "hypotheses": "The map is an arbitrary function from the space to itself. The sum-free hypothesis imposes the nonvanishing condition on every affine line.",
+      "nonvacuity": "Every affine line has such a parametrization, and repetition of a line by different parametrizations preserves its sum.",
+      "quantifiers": "The base point is arbitrary and the condition is imposed for every nonzero direction. Every scalar in the ternary field contributes one summand.",
+      "scope_and_credit": "The affine-subspace definition comes from Hou and Zhao on page one and is specialized to line dimension one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero exponent vector supplies the constant row. The column indexed by the zero input point is included.",
+      "clause": "parity-check-rows",
+      "conclusion": "The row evaluations span the rows of the parity-check matrix in Equation Four dot Seven, using the reduced-polynomial description of the Reed–Muller code.",
+      "definitions": "At field size three and order one the reduced total degree is at most one. The corresponding monomials are the constant one and each input coordinate.",
+      "dependencies": "Any generator matrix for the prescribed Reed–Muller code imposes the same checks as the evaluations of this monomial basis.",
+      "hypotheses": "The field, order and input space are the fixed ternary first-order parameters. The output rows use every coordinate of the same map.",
+      "nonvacuity": "The row set includes one constant row, one row for each input coordinate and one for each output coordinate. Their span is defined for every map.",
+      "quantifiers": "The matrix definition ranges over all space points as columns, all prescribed monomial rows, and all output-coordinate rows.",
+      "scope_and_credit": "The parity-check construction is due to Hou and Zhao as specified in Equation Four dot Seven and the Reed–Muller definition on page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero word lies in the kernel, and each summation includes the term indexed by the zero input point.",
+      "clause": "code-kernel",
+      "conclusion": "All three conditions vanish exactly when multiplication by the parity-check matrix yields zero, which is membership in its kernel.",
+      "definitions": "Matrix-vector multiplication applies the constant, input-coordinate and output-coordinate checks. The latter two families are expressed as vector equations.",
+      "dependencies": "The kernel equality follows by evaluating the linear map in each row. Multiplication of field entries is commutative.",
+      "hypotheses": "The sums take values in the ternary field and its coordinate space, and the entries of the word serve as scalar coefficients.",
+      "nonvacuity": "The equality of the two descriptions of the code holds for every map, including those with linearly dependent parity-check rows.",
+      "quantifiers": "A word is indexed by every input point, and the three displayed sums all run over the whole space.",
+      "scope_and_credit": "This is the original code in Equation Four dot Seven. The question concerns this kernel on the full coordinate set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the zero word is the only kernel word, the set of candidate weights is empty and its infimum is infinity.",
+      "clause": "nonzero-weights",
+      "conclusion": "The infimum of the nonzero word weights is the minimum weight used on the left of the frozen equivalence.",
+      "definitions": "The Hamming weight is the cardinality of the nonzero support, coerced to the extended naturals before taking the infimum.",
+      "dependencies": "The weight is the Hamming support count used on page twelve. The extended natural order supplies the top element for the empty infimum.",
+      "hypotheses": "The conditions on the word are nonzeroness and vanishing under the parity-check map. The definition itself works for every map.",
+      "nonvacuity": "Every nonempty set of these weights contains a least element. The definition also assigns a value to the zero code.",
+      "quantifiers": "The infimum ranges over weights of every nonzero kernel word. The attained value is then used in the range proposition.",
+      "scope_and_credit": "The code and Hamming weight follow the source. The explicit empty-infimum convention makes the formal definition total.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension two is included. Infinity and all finite values other than four and five are excluded from the attainable set.",
+      "clause": "complete-distance-range",
+      "conclusion": "The forward implication excludes every value except four and five. The reverse implication requires a witness attaining each value in every admissible dimension.",
+      "definitions": "The witness is a first-order sum-free ternary self-map whose minimum weight is computed from the original parity-check kernel.",
+      "dependencies": "The theorem uses the preceding line-sum and original-code definitions in its statement. The fixed Trureturing range theorem supplies its proof.",
+      "hypotheses": "The hypotheses are the ternary field, order one, input dimension at least two, and the affine-line nonvanishing condition on each witness.",
+      "nonvacuity": "The reverse implication establishes actual attainment of both endpoints for each dimension. The fixed upstream declaration proves both implications.",
+      "quantifiers": "For each admissible input dimension, the statement quantifies over every extended natural. The existence of a qualifying map is tested separately for each value.",
+      "scope_and_credit": "Hou and Zhao asked for the range of the minimum weight. The exact ternary first-order answer and its proof are credited to Trureturing contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6bf936404dc272371ef4d03323541908b2c92523317b7a6f3a4641a56d7f5d73",
+  "repository": "lean4human/L4H-20261211-153644-2959-HouZhaoFirstOrderDistanceRange",
+  "reviewer_operation": "site-review-DmKEo0ZX7GII37gkbaprFAdbSH7ZCMqnXMvdiMEdXNs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Hou and Zhao explicitly ask for attainable minimum weights alongside dimensions in the second unnumbered question of version one on page fourteen. The target gives the exact minimum-weight classification in the ternary first-order specialization, over all input dimensions permitted by Theorem Four dot Six. The affine-line definition, the original parity-check matrix, the Hamming support count, the empty infimum convention and both directions of the range equivalence are represented in the frozen target. The bounds in the paper provide context. The saved Trureturing prior-solution reference supplies the exact classification and both attainability claims.",
+  "source_digest": "1d2a77e0d4f313260de8cea2e4da2307bc2f2ada037ee071ff83b632dcda80dc",
+  "target_id": "proposition"
+}
